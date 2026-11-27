@@ -1,0 +1,32 @@
+# Environment & Secrets
+.env
+.env.local
+.env.production
+
+# Private Medical Storage & Logs
+storage/private/*
+!storage/private/.gitkeep
+storage/logs/*.log
+
+# Raw Datasets & Large Model Weights
+ai_service/datasets/raw/*
+ai_service/saved_models/*.keras
+ai_service/saved_models/*.h5
+ai_service/saved_models/*.weights.h5
+!ai_service/saved_models/*/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# PHP / Composer / IDE
+vendor/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

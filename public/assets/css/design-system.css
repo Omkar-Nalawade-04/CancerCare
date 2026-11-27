@@ -1,0 +1,258 @@
+/* ==========================================================================
+   CancerCare AI — Healthcare SaaS Design System
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core Palette */
+  --cc-navy: #173B57;
+  --cc-navy-dark: #102A3F;
+  --cc-blue: #2878A5;
+  --cc-blue-hover: #1E5F85;
+  --cc-teal: #21A69A;
+  --cc-teal-hover: #1A877D;
+
+  /* Neutrals */
+  --cc-bg: #F5F8FA;
+  --cc-white: #FFFFFF;
+  --cc-text: #243746;
+  --cc-text-secondary: #718096;
+  --cc-border: #E3EAF0;
+
+  /* Semantic Status */
+  --cc-success: #23966B;
+  --cc-warning: #E6A23C;
+  --cc-error: #D9534F;
+
+  /* Surfaces */
+  --cc-surface-blue: #EAF3F8;
+  --cc-surface-teal: #E8F6F3;
+  --cc-surface-warn: #FDF6EC;
+  --cc-surface-error: #FDECEC;
+
+  /* Typography & Radii */
+  --cc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cc-radius-sm: 8px;
+  --cc-radius-md: 12px;
+  --cc-radius-lg: 14px;
+  --cc-shadow-sm: 0 1px 3px rgba(23, 59, 87, 0.06);
+  --cc-shadow-md: 0 4px 12px rgba(23, 59, 87, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--cc-font);
+  background-color: var(--cc-bg);
+  color: var(--cc-text);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--cc-navy);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--cc-blue);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--cc-navy);
+}
+
+/* Cards & Surfaces */
+.cc-card {
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  box-shadow: var(--cc-shadow-sm);
+  padding: 1.5rem;
+}
+
+.cc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cc-navy);
+  margin: 0;
+}
+
+/* Buttons */
+.btn-cc-primary {
+  background-color: var(--cc-navy);
+  border-color: var(--cc-navy);
+  color: var(--cc-white);
+  font-weight: 500;
+  border-radius: var(--cc-radius-sm);
+  padding: 0.575rem 1.25rem;
+  transition: all 0.15s ease;
+}
+
+.btn-cc-primary:hover, .btn-cc-primary:focus {
+  background-color: var(--cc-navy-dark);
+  border-color: var(--cc-navy-dark);
+  color: var(--cc-white);
+}
+
+.btn-cc-secondary {
+  background-color: var(--cc-blue);
+  border-color: var(--cc-blue);
+  color: var(--cc-white);
+  font-weight: 500;
+  border-radius: var(--cc-radius-sm);
+  padding: 0.575rem 1.25rem;
+}
+
+.btn-cc-secondary:hover {
+  background-color: var(--cc-blue-hover);
+  border-color: var(--cc-blue-hover);
+  color: var(--cc-white);
+}
+
+.btn-cc-teal {
+  background-color: var(--cc-teal);
+  border-color: var(--cc-teal);
+  color: var(--cc-white);
+  font-weight: 500;
+  border-radius: var(--cc-radius-sm);
+  padding: 0.575rem 1.25rem;
+}
+
+.btn-cc-teal:hover {
+  background-color: var(--cc-teal-hover);
+  border-color: var(--cc-teal-hover);
+  color: var(--cc-white);
+}
+
+.btn-cc-outline {
+  background-color: transparent;
+  border: 1px solid var(--cc-border);
+  color: var(--cc-navy);
+  font-weight: 500;
+  border-radius: var(--cc-radius-sm);
+  padding: 0.55rem 1.2rem;
+}
+
+.btn-cc-outline:hover {
+  background-color: var(--cc-surface-blue);
+  border-color: var(--cc-blue);
+  color: var(--cc-navy);
+}
+
+/* Status Badges */
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.cc-badge-success { background: var(--cc-surface-teal); color: var(--cc-success); }
+.cc-badge-info    { background: var(--cc-surface-blue); color: var(--cc-blue); }
+.cc-badge-warning { background: var(--cc-surface-warn); color: #B4781A; }
+.cc-badge-error   { background: var(--cc-surface-error); color: var(--cc-error); }
+.cc-badge-neutral { background: #EDF2F7; color: var(--cc-text-secondary); }
+
+/* Experimental AI Disclaimer Banner */
+.cc-disclaimer-banner {
+  background-color: var(--cc-surface-blue);
+  border-left: 4px solid var(--cc-blue);
+  border-radius: var(--cc-radius-sm);
+  padding: 1rem 1.25rem;
+  color: var(--cc-text);
+  font-size: 0.875rem;
+}
+
+.cc-disclaimer-banner.is-experimental {
+  background-color: var(--cc-surface-warn);
+  border-left-color: var(--cc-warning);
+}
+
+/* Forms */
+.form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--cc-navy);
+  margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-sm);
+  padding: 0.6rem 0.875rem;
+  font-size: 0.925rem;
+  color: var(--cc-text);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--cc-blue);
+  box-shadow: 0 0 0 3px rgba(40, 120, 165, 0.14);
+}
+
+/* Tables */
+.cc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cc-table thead th {
+  background-color: var(--cc-bg);
+  color: var(--cc-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-table tbody td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid var(--cc-border);
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.cc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cc-table tbody tr:hover {
+  background-color: #FAFBFD;
+}
+
+/* Empty State */
+.cc-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--cc-text-secondary);
+}
+
+.cc-empty-state i {
+  font-size: 2.5rem;
+  color: #CBD5E0;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+

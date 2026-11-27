@@ -1,0 +1,240 @@
+/* ==========================================================================
+   CancerCare AI — Portal Dashboard & Sidebar Layout
+   ========================================================================== */
+
+.portal-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.portal-sidebar {
+  width: 264px;
+  background: var(--cc-navy);
+  color: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(16, 42, 63, 0.45);
+}
+
+.sidebar-brand-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-brand-text span {
+  color: var(--cc-teal);
+}
+
+.sidebar-role-pill {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(33, 166, 154, 0.2);
+  color: #81E6D9;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+}
+
+.sidebar-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #8DA2B5;
+  padding: 0.75rem 0.85rem 0.35rem;
+  font-weight: 600;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  color: #CBD5E0;
+  border-radius: var(--cc-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+  transition: all 0.15s ease;
+}
+
+.sidebar-link i {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.sidebar-link.active {
+  background: var(--cc-teal);
+  color: #FFFFFF;
+}
+
+.sidebar-link.active i {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  padding: 1rem 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Main Content Area */
+.portal-main {
+  flex: 1;
+  margin-left: 264px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.portal-topbar {
+  background: var(--cc-white);
+  border-bottom: 1px solid var(--cc-border);
+  padding: 0.875rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.portal-content {
+  padding: 1.75rem;
+  flex: 1;
+}
+
+/* Metric Cards */
+.metric-card {
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cc-navy);
+  line-height: 1.2;
+}
+
+.metric-label {
+  font-size: 0.825rem;
+  color: var(--cc-text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.metric-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.metric-icon.blue { background: var(--cc-surface-blue); color: var(--cc-blue); }
+.metric-icon.teal { background: var(--cc-surface-teal); color: var(--cc-teal); }
+.metric-icon.warn { background: var(--cc-surface-warn); color: var(--cc-warning); }
+
+/* Assessment Stepper */
+.wizard-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.wizard-step {
+  flex: 1;
+  min-width: 110px;
+  padding: 0.65rem 0.75rem;
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cc-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wizard-step.active {
+  border-color: var(--cc-blue);
+  background: var(--cc-surface-blue);
+  color: var(--cc-navy);
+  font-weight: 600;
+}
+
+.wizard-step.completed {
+  border-color: var(--cc-teal);
+  background: var(--cc-surface-teal);
+  color: var(--cc-success);
+}
+
+.upload-dropzone {
+  border: 2px dashed var(--cc-blue);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-surface-blue);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.upload-dropzone.dragover {
+  background: var(--cc-surface-teal);
+  border-color: var(--cc-teal);
+}
+
+@media (max-width: 991.98px) {
+  .portal-sidebar {
+    transform: translateX(-100%);
+  }
+  .portal-sidebar.open {
+    transform: translateX(0);
+  }
+  .portal-main {
+    margin-left: 0;
+  }
+}
+

@@ -1,0 +1,90 @@
+/* ==========================================================================
+   CancerCare AI — Public Landing Page Styling
+   ========================================================================== */
+
+.landing-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cc-border);
+  padding: 0.85rem 0;
+}
+
+.landing-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FA 100%);
+  padding: 4.5rem 0 4rem;
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cc-surface-teal);
+  color: var(--cc-success);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 700;
+  color: var(--cc-navy);
+  line-height: 1.18;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-size: 1.075rem;
+  color: var(--cc-text-secondary);
+  margin-bottom: 2rem;
+  max-width: 560px;
+}
+
+.section-pad {
+  padding: 4.25rem 0;
+}
+
+.feature-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--cc-surface-blue);
+  color: var(--cc-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.modality-card {
+  background: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.5rem;
+  height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modality-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cc-shadow-md);
+}
+
+.landing-footer {
+  background: var(--cc-navy);
+  color: #CBD5E0;
+  padding: 3rem 0 1.75rem;
+}
+
+.landing-footer a {
+  color: #A0AEC0;
+}
+
+.landing-footer a:hover {
+  color: #FFFFFF;
+}
+

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="#173B57"/>
+  <path d="M20 12V32M10 22H30" stroke="#21A69A" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="20" cy="22" r="11" stroke="#EAF3F8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="48" y="21" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="18" fill="#173B57">CancerCare</text>
+  <text x="155" y="21" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="18" fill="#21A69A">AI</text>
+  <text x="48" y="34" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="9.5" fill="#718096" letter-spacing="0.04em">MULTI-CANCER ASSESSMENT</text>
+</svg>
+

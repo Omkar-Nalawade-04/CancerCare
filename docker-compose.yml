@@ -1,0 +1,94 @@
+version: "3.9"
+
+services:
+
+  # ── MySQL 8 ──────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: cancercare_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-changeme_root}
+      MYSQL_DATABASE:      ${DB_DATABASE:-cancercare_ai}
+      MYSQL_USER:          ${DB_USERNAME:-cancercare}
+      MYSQL_PASSWORD:      ${DB_PASSWORD:-changeme_db}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-changeme_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - cancercare_net
+
+  # ── Python FastAPI AI Service ─────────────────────────────────────────────────
+  python-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: cancercare_ai
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_SECRET: ${AI_SERVICE_SECRET:-dev-internal-ai-secret-cancercare-2026}
+    volumes:
+      - ai_models:/app/saved_models
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    networks:
+      - cancercare_net
+
+  # ── PHP 8.3 / Apache ─────────────────────────────────────────────────────────
+  php-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    container_name: cancercare_php
+    restart: unless-stopped
+    environment:
+      APP_ENV:            production
+      APP_DEBUG:          "false"
+      APP_URL:            ${APP_URL:-http://localhost}
+      APP_SECRET:         ${APP_SECRET:-change-this-in-production}
+      DB_HOST:            mysql
+      DB_PORT:            3306
+      DB_DATABASE:        ${DB_DATABASE:-cancercare_ai}
+      DB_USERNAME:        ${DB_USERNAME:-cancercare}
+      DB_PASSWORD:        ${DB_PASSWORD:-changeme_db}
+      AI_SERVICE_URL:     http://python-ai:8000
+      AI_SERVICE_SECRET:  ${AI_SERVICE_SECRET:-dev-internal-ai-secret-cancercare-2026}
+      AI_TIMEOUT_SECONDS: 30
+      STORAGE_PATH:       /var/www/storage/private
+      SESSION_LIFETIME_MINUTES: 60
+      LOGIN_MAX_ATTEMPTS: 5
+      LOGIN_LOCKOUT_MINUTES: 15
+    volumes:
+      - private_storage:/var/www/storage/private
+    ports:
+      - "80:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      python-ai:
+        condition: service_healthy
+    networks:
+      - cancercare_net
+
+volumes:
+  mysql_data:
+  ai_models:
+  private_storage:
+
+networks:
+  cancercare_net:
+    driver: bridge
+

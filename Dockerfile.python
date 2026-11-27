@@ -1,0 +1,46 @@
+FROM python:3.11-slim
+
+LABEL maintainer="CancerCare AI"
+LABEL description="CancerCare AI — Python FastAPI AI microservice"
+
+# ── System dependencies (for TensorFlow, Pillow, PyMuPDF) ───────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    libgl1 \
+    mupdf-tools \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+ && rm -rf /var/lib/apt/lists/*
+
+# ── Working directory ─────────────────────────────────────────────────────────
+WORKDIR /app
+
+# ── Python dependencies (install first for better caching) ───────────────────
+COPY ai_service/requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
+
+# ── App source ────────────────────────────────────────────────────────────────
+COPY ai_service/ .
+
+# ── Saved models directory (mounted as volume in production) ─────────────────
+RUN mkdir -p saved_models
+
+# ── Non-root user for security ────────────────────────────────────────────────
+RUN adduser --disabled-password --gecos "" appuser \
+ && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8000
+
+# ── Health check ──────────────────────────────────────────────────────────────
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+
